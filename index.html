@@ -74,7 +74,7 @@ dialog ol{padding-left:22px;margin:12px 0}dialog li{margin:7px 0}
 <div id="attente" style="display:grid;gap:12px" hidden><p id="attxt"></p><button data-a="annule">Annuler</button></div></section>
 <main id="sheet" hidden></main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="questions.js?v=2"></script>
+<script src="questions.js?v=3"></script>
 <script>
 'use strict';
 /* ============================================================
@@ -126,9 +126,16 @@ const Q={
 'Langue française':[[['Que donne-t-on au chat quand on renonce à deviner ?','Sa langue','Sa main','Sa clé','Son chapeau'],['Il ne faut pas vendre la peau…','de l\'ours','de la vache','de l\'âne','du loup']],
  [['Que veut dire « avoir un poil dans la main » ?','Être paresseux','Être maladroit','Être radin','Être chanceux'],['Que veut dire « poser un lapin » ?','Ne pas venir à un rendez-vous','Raconter un mensonge','Offrir un cadeau','Partir sans payer']],
  [['Que veut dire « abscons » ?','Difficile à comprendre','Ridicule','Sans valeur','Très ancien'],['Que veut dire « callipyge » ?','Qui a de belles fesses','Qui a une belle écriture','Qui a les cheveux longs','Qui parle trop']]]};
+/* ---------- Mode épicé : questions et cartes Perso réservées aux adultes ---------- */
+const COQUIN = [
+ [['Quel texte indien est célèbre pour ses positions amoureuses ?','Le Kamasutra','Le Ramayana','Le Mahabharata','La Bhagavad-Gita'],['Quel millionnaire trouble Anastasia dans « Cinquante nuances » ?','Christian Grey','Edward Cullen','Patrick Bateman','Jay Gatsby'],['Quelle ville est connue pour son Quartier rouge ?','Amsterdam','Oslo','Lisbonne','Vienne'],['Quel fruit de mer a une réputation d\'aphrodisiaque ?','L\'huître','La crevette','Le bulot','Le crabe'],['Quelle marque est connue pour ses préservatifs ?','Durex','Gillette','Bic','Philips'],['Quel nombre désigne une position tête-bêche ?','69','42','51','13'],['Quelle petite pilule bleue est célèbre pour relancer la machine ?','Le Viagra','Le Doliprane','Le Spasfon','Le Smecta'],['Que vend surtout la marque Victoria\'s Secret ?','De la lingerie','Des bijoux','Des sacs','Du maquillage'],['Quel quartier de Paris est connu pour ses cabarets et ses sex-shops ?','Pigalle','Bercy','Passy','La Défense']],
+ [['Quel écrivain a donné son nom au sadisme ?','Le marquis de Sade','Casanova','Voltaire','Beaumarchais'],['Quelle actrice croise les jambes dans « Basic Instinct » ?','Sharon Stone','Demi Moore','Kim Basinger','Michelle Pfeiffer'],['Qui joue Emmanuelle dans le film de 1974 ?','Sylvia Kristel','Brigitte Lahaie','Jane Birkin','Bo Derek'],['Quel film de Kubrick montre une soirée masquée très spéciale ?','Eyes Wide Shut','Lolita','Shining','Barry Lyndon'],['Dans quelle ville est né Casanova ?','Venise','Rome','Naples','Florence'],['Quelle station de l\'Hérault est célèbre pour son village naturiste ?','Le Cap d\'Agde','Palavas-les-Flots','La Grande-Motte','Sète'],['Quel dieu grec est celui du désir amoureux ?','Éros','Hermès','Arès','Hadès'],['Dans quelle langue le Kamasutra a-t-il été écrit ?','En sanskrit','En persan','En arabe','En tamoul'],['Quel film raconte la reconversion d\'ouvriers de Sheffield en strip-teaseurs ?','The Full Monty','Magic Mike','Billy Elliot','Trainspotting']],
+ [['De quel auteur vient le mot « masochisme » ?','Leopold von Sacher-Masoch','Sigmund Freud','Arthur Schnitzler','Stefan Zweig'],['Quelle est la molécule du Viagra ?','Le sildénafil','Le paracétamol','L\'ibuprofène','La mélatonine'],['Que veut dire le mot grec à l\'origine d\'« orchidée » ?','Testicule','Baiser','Lèvre','Caresse'],['Qui a écrit « Les Onze Mille Verges » ?','Guillaume Apollinaire','Charles Baudelaire','Paul Verlaine','Arthur Rimbaud'],['Qui a écrit « L\'Amant de lady Chatterley » ?','D. H. Lawrence','Oscar Wilde','Henry James','Thomas Hardy'],['Qui a réalisé « Nymphomaniac » ?','Lars von Trier','Gaspar Noé','Pedro Almodóvar','David Cronenberg'],['Qui a écrit le recueil érotique « Vénus Erotica » ?','Anaïs Nin','Colette','Marguerite Duras','Françoise Sagan'],['Qui a lancé le bikini en 1946 ?','Louis Réard','Christian Dior','Coco Chanel','Pierre Cardin'],['Sous quel nom a été publiée « Histoire d\'O » ?','Pauline Réage','Emmanuelle Arsan','Régine Deforges','Catherine Millet']]];
 const CATS = { 'Cinéma': 'Cinéma et séries', 'Foot': 'Sport', 'Histoire': 'Histoire', 'Cuisine': 'Cuisine et boissons', 'Animaux': 'Animaux et nature', 'Sciences': 'Sciences et technique', 'Langue française': 'Langue et lettres' };
-const SUJETS = [...Object.entries(Q).map(([t, l]) => [CATS[t] || t, t, l]), ...(typeof QUIZZ === 'undefined' ? [] : QUIZZ)];
+const SUJETS = [...Object.entries(Q).map(([t, l]) => [CATS[t] || t, t, l]), ...(typeof QUIZZ === 'undefined' ? [] : QUIZZ), ['Épicé', 'Questions coquines', COQUIN, 1]];
 const PERSO=[['Tu perds quoi sans paniquer ?','Mon téléphone','Mes clés'],['Ton samedi soir idéal ?','Canapé et série','Sortie jusqu\'au matin'],['Tu supportes le moins…','Les gens en retard','Les gens qui parlent au cinéma'],['Dernière part de pizza :','Je la prends','Je la propose'],['Tu choisis quel pouvoir ?','Lire dans les pensées','Devenir invisible'],['En vacances :','Tout est planifié','On verra sur place'],['Tu préfères abandonner…','Le fromage','Le chocolat'],['Un inconnu te salue dans la rue :','Je réponds comme si je le connaissais','Je demande qui c\'est'],['Au karaoké :','Je prends le micro','Je filme les autres'],['Tu trouves 50 € par terre, personne autour :','Je les garde','Je cherche à qui ils sont'],['Tu revivrais plutôt…','Le collège','Un lundi sans fin'],['Ton pire défaut au jeu :','Mauvais perdant','Gagnant insupportable'],['Naufragé sur une île, tu es…','Celui qui organise tout','Celui qui fait la sieste'],['Message reçu, tu réponds…','Dans la minute','Trois jours plus tard'],['Le cadeau raté :','Je dis que j\'adore','Ça se voit sur mon visage'],['Tu préfères toujours avoir…','Un peu trop chaud','Un peu trop froid']];
+const NP = PERSO.length; // les cartes ajoutées après celles-ci sont épicées
+PERSO.push(['Le premier pas, en soirée :','Je le fais','J\'attends qu\'on vienne'],['La lumière :','Allumée','Éteinte'],['Le lendemain d\'un coup d\'un soir :','Je reste au petit-déj','Je pars sur la pointe des pieds'],['L\'ex d\'un pote, très sexy :','Interdit','Ça se discute'],['Bain de minuit :','Sans maillot','Je surveille les affaires'],['On te surprend en pleine action :','Fou rire','Mort de honte'],['Tes fantasmes :','Je les raconte','Je les garde pour moi'],['Strip-poker ce soir :','Je suis partant','Je fais l\'arbitre'],['Tu as déjà simulé ?','Oui','Jamais'],['Un plan à trois ?','Pourquoi pas','Sans moi'],['Un an sans…','Sexe','Téléphone'],['Ton sexto part à ta mère :','J\'invente un piratage','Je change de pays'],['Le pire :','Entendre ses parents','Être entendu par ses parents'],['Ton historique de navigation :','Je le montre','Jamais de la vie'],['Message à ton ex à 3 h du matin :','Déjà fait','Jamais fait'],['En amour, tu es plutôt…','Romantique','Coquin']);
 
 /* ============================================================
    RÉSEAU : repris de « Ça part en sauce ».
@@ -230,7 +237,7 @@ const MAXJ = 8, MINJ = 2;
 let S = null; // état complet de la partie (hôte)
 const somme = p => p.fl.reduce((a, f) => a + f.o, 0);
 const H = {
-  neuf(code, moi) { S = { code, v: Date.now(), phase: 'lobby', hote: null, pl: [], ban: [], partis: {}, fx: [], but: 7, nc: 0, sujets: [], vusP: [] }; S.hote = this.ajoute(moi).id; },
+  neuf(code, moi) { S = { code, v: Date.now(), phase: 'lobby', hote: null, pl: [], ban: [], partis: {}, fx: [], but: 7, mode: 'famille', nc: 0, sujets: [], vusP: [] }; S.hote = this.ajoute(moi).id; },
   ajoute({ tk, n }) {
     const pris = S.pl.map(p => p.c), c = COL.findIndex((_, i) => !pris.includes(i));
     const p = { id: uid(5), tk, n, c, vu: Date.now(), last: 0, cash: CFG.depart, fl: [], vent: false, dbl: true }; S.pl.push(p); return p;
@@ -251,12 +258,14 @@ const H = {
     S.cur = p.id; p.cash += CFG.salaire; S.tours++;
     Object.assign(S, { niv: null, risk: false, paris: {}, choix: null, achats: 0, souffle: false, msg: '', out: null, quest: null, ordre: null });
     if (S.tours > 1 && Math.random() < CFG.partPerso) {
-      let c = PERSO.map((_, k) => k).filter(k => !S.vusP.includes(k)); if (!c.length) { S.vusP = []; c = PERSO.map((_, k) => k); }
+      const ep = S.mode === 'epice', toutes = PERSO.map((_, k) => k).filter(k => ep || k < NP); let c = toutes.filter(k => !S.vusP.includes(k)); if (!c.length) { S.vusP = []; c = toutes; }
+      const chaud = c.filter(k => k >= NP); if (chaud.length && Math.random() < .7) c = chaud; // en épicé, surtout des cartes épicées
       S.perso = c[alea(c.length)]; S.vusP.push(S.perso);
     } else {
       // une catégorie au hasard, puis un sujet pas encore sorti dans la partie
-      S.perso = null; let l = SUJETS.filter(x => !S.sujets.includes(x[1])); if (!l.length) { S.sujets = []; l = SUJETS; }
+      S.perso = null; const ep = S.mode === 'epice', permis = SUJETS.filter(x => ep || !x[3]); let l = permis.filter(x => !S.sujets.includes(x[1])); if (!l.length) { S.sujets = []; l = permis; }
       const cats = [...new Set(l.map(x => x[0]))], autres = cats.filter(x => x !== S.cat); S.cat = (autres.length ? autres : cats)[alea(autres.length || cats.length)];
+      if (ep && Math.random() < .3) { S.cat = 'Épicé'; if (!l.some(x => x[0] === S.cat)) l = permis; } // environ une question sur trois est coquine
       l = l.filter(x => x[0] === S.cat); S.theme = l[alea(l.length)][1]; S.sujets.push(S.theme);
     }
     this.phase('theme');
@@ -327,6 +336,7 @@ const H = {
     const chef = p.id === S.hote, mien = p.id === S.cur, f = S.phase;
     switch (a.t) {
       case 'but': if (chef && f === 'lobby' && [5, 7, 10].includes(a.k)) S.but = a.k; break;
+      case 'mode': if (chef && f === 'lobby' && ['famille', 'epice'].includes(a.k)) S.mode = a.k; break;
       case 'bot': if (chef && f === 'lobby') this.bot(); break;
       case 'go': if (chef && f === 'lobby') this.demarre(); break;
       case 'salon': if (chef && f === 'fin') { S.pl = S.pl.filter(x => this.on(x)); S.pl.forEach(x => { x.fl = []; x.cash = CFG.depart; }); this.phase('lobby'); } break;
@@ -334,8 +344,8 @@ const H = {
       case 'niveau': {
         if (!mien || f !== 'theme' || S.perso !== null || ![0, 1, 2].includes(a.k)) return;
         S.niv = a.k; const l = SUJETS.find(x => x[1] === S.theme)[2][a.k], vues = lit('vice_vues') || {}, u = vues[S.theme] = vues[S.theme] || [];
-        let c = l.map((_, i) => a.k + '-' + i).filter(x => !u.includes(x)); // questions jamais posées par cet hôte, même aux parties d'avant
-        if (!c.length) { vues[S.theme] = u.filter(x => x[0] !== String(a.k)); c = l.map((_, i) => a.k + '-' + i); }
+        const ok = l.map((x, i) => S.mode === 'epice' || !x[5] ? a.k + '-' + i : null).filter(Boolean); let c = ok.filter(x => !u.includes(x)); // questions jamais posées par cet hôte, même aux parties d'avant
+        if (!c.length) { vues[S.theme] = u.filter(x => x[0] !== String(a.k)); c = ok; }
         const x = c[alea(c.length)]; vues[S.theme].push(x); ecrit('vice_vues', vues); S.quest = l[+x.slice(2)]; S.ordre = melange([1, 2, 3, 4]); this.versParis(); break;
       }
       case 'choix': if (!mien || f !== 'theme' || S.perso === null) return; S.choix = !!a.c; this.versParis(); break;
@@ -360,7 +370,7 @@ const H = {
   vue(p) {
     const f = S.phase, res = f === 'res', mien = p.id === S.cur;
     return {
-      v: S.v, last: p.last, code: S.code, phase: f, hote: S.hote, moi: p.id, fx: S.fx, but: S.but, cur: S.cur, tours: S.tours,
+      v: S.v, last: p.last, code: S.code, phase: f, hote: S.hote, moi: p.id, fx: S.fx, but: S.but, mode: S.mode, cur: S.cur, tours: S.tours,
       pl: S.pl.map(x => ({ id: x.id, n: x.n, c: x.c, on: this.on(x), cash: x.cash, fl: x.fl, vent: x.vent, dbl: x.dbl, ok: !!(S.paris || {})[x.id] })),
       reste: S.fin ? S.fin - Date.now() : 0, theme: S.theme, cat: S.cat, perso: S.perso, niv: S.niv, risk: S.risk, achats: S.achats, souffle: S.souffle, msg: S.msg, chute: S.chute,
       ...(f === 'drop' && { grue: S.grue }), ...(S.paris && S.paris[p.id] && { pari: S.paris[p.id] }), ...(mien && S.choix !== null && { choix: S.choix }),
@@ -477,8 +487,8 @@ const ECRAN = {
     const chef = V.moi === V.hote;
     return `<p class="mid">Code de la salle</p><div class="code">${V.code}</div>${btn('Inviter mes amis', 'partage', V.pl.length < MINJ ? 'go' : '')}
     <div class="salle">${V.pl.map(p => `<div class="pl ${p.on ? '' : 'off'}"><i style="background:${COL[p.c]}"></i><span>${esc(p.n)}${p.id === V.hote ? ' (hôte)' : ''}</span></div>`).join('')}</div>
-    ${chef ? `${V.pl.length < MAXJ ? btn('Ajouter un bot', 'bot') : ''}<div class="row" style="--n:3">${[[5, 'Courte'], [7, 'Normale'], [10, 'Longue']].map(([k, t]) => btn(`${t}<small>${k} étages</small>`, 'but', V.but === k ? 'on' : '', false, k)).join('')}</div>${btn(V.pl.length < MINJ ? 'Il manque au moins 1 joueur' : 'Lancer la partie', 'go', 'go', V.pl.length < MINJ)}`
-      : `<p class="mid">Premier à ${V.but} étages. ${esc(J(V.hote).n)} va lancer la partie.</p>`}`;
+    ${chef ? `${V.pl.length < MAXJ ? btn('Ajouter un bot', 'bot') : ''}<div class="row">${[['famille', 'Famille', 'tout public'], ['epice', 'Épicé', '18 ans et plus']].map(([k, t, d]) => btn(`${t}<small>${d}</small>`, 'mode', V.mode === k ? 'on' : '', false, k)).join('')}</div><div class="row" style="--n:3">${[[5, 'Courte'], [7, 'Normale'], [10, 'Longue']].map(([k, t]) => btn(`${t}<small>${k} étages</small>`, 'but', V.but === k ? 'on' : '', false, k)).join('')}</div>${btn(V.pl.length < MINJ ? 'Il manque au moins 1 joueur' : 'Lancer la partie', 'go', 'go', V.pl.length < MINJ)}`
+      : `<p class="mid">Mode ${V.mode === 'epice' ? 'épicé, 18 ans et plus' : 'famille'}. Premier à ${V.but} étages. ${esc(J(V.hote).n)} va lancer la partie.</p>`}`;
   },
   theme(c, mien, m, e) {
     const vent = c.vent ? '<p class="msg">Du vent souffle sur ce chantier : la prochaine grue sera plus rapide.</p>' : '';
@@ -530,7 +540,7 @@ const REGLES = `<h2>Comment on joue</h2><ol>
 <li><strong>Les paris.</strong> Les autres misent en secret. Gagné, la mise est multipliée. Perdu, elle est perdue en entier.</li>
 <li><strong>Le chantier.</strong> Achète jusqu'à 2 étages par tour, de plus en plus chers, et lâche-les au bon moment.</li>
 <li><strong>L'équilibre.</strong> Chaque décalage fait pencher la tour. Trop penchée, elle perd 2 étages. Vise l'autre côté pour la redresser.</li></ol>
-<p>Carte Perso : tu réponds en secret, les autres misent sur ton choix (×2). Toi, tu ne gagnes rien.</p><p>Chaque joueur touche 50 € au début de son tour. Tout l'argent est fictif.</p>
+<p>Mode famille : tout public. Mode épicé (18 ans et plus) : toutes les questions, dont les coquines et les plus pointues.</p><p>Carte Perso : tu réponds en secret, les autres misent sur ton choix (×2). Toi, tu ne gagnes rien.</p><p>Chaque joueur touche 50 € au début de son tour. Tout l'argent est fictif.</p>
 <p><small>Questions : <a href="https://www.openquizzdb.org" target="_blank" rel="noopener">OpenQuizzDB</a>, Philippe Bresoux et autres rédacteurs, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, sélection adaptée.</small></p>`;
 function menu(maj) {
   ui.menu = 1;
@@ -569,6 +579,7 @@ document.addEventListener('click', async e => {
     case 'achat': agit({ t: 'achat', lc: !!+k }); break;
     case 'rep': ui.r = +k; agit({ t: 'rep', k: +k }); break;
     case 'niveau': case 'but': agit({ t: a, k: +k }); break;
+    case 'mode': agit({ t: 'mode', k }); break;
     case 'emo': if (Date.now() - (emos.t || 0) > 350) { emos.t = Date.now(); agit({ t: 'emo', e: k }); } break;
     case 'vire': agit({ t: 'vire', k }); break;
     default: agit({ t: a });

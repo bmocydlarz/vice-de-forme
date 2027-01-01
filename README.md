@@ -19,6 +19,13 @@ Le jeu tient dans `index.html`, les questions dans `questions.js` : pas de serve
 
 **L'hôte doit garder le jeu affiché** : son appareil fait tourner la partie. S'il recharge la page, elle reprend où elle en était.
 
+## Les deux modes
+
+- **Famille** : tout public, sans les questions adultes ni les sujets trop pointus.
+- **Épicé (18 ans et plus)** : toutes les questions, plus des questions coquines et des cartes Perso épicées.
+
+L'hôte choisit dans la salle, avant de lancer.
+
 ## Modifier le jeu
 
 Dans `index.html` :
@@ -37,6 +44,6 @@ La ville 3D utilise three.js (licence MIT), chargé depuis cdnjs.
 
 ## Questions
 
-`questions.js` contient une sélection de plus de 4 800 questions tirées d'[OpenQuizzDB](https://www.openquizzdb.org), de Philippe Bresoux et d'autres rédacteurs (Catherine De Smeytere, Alexandre Verfaillie, Damien Moreau, Edouard Swit, Nicolas Humbert, Gérard Le Bras, Geremia Fortunato, Corentin Declercq), via la [copie GitHub de Zeuh](https://github.com/Zeuh/OpenQuizzDB).
+`questions.js` contient une sélection de plus de 6 800 questions tirées d'[OpenQuizzDB](https://www.openquizzdb.org), de Philippe Bresoux et d'autres rédacteurs (Catherine De Smeytere, Alexandre Verfaillie, Damien Moreau, Edouard Swit, Nicolas Humbert, Gérard Le Bras, Geremia Fortunato, Corentin Declercq), via la [copie GitHub de Zeuh](https://github.com/Zeuh/OpenQuizzDB).
 
 Ce fichier est sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : garde cette mention, et partage tes versions modifiées du fichier sous la même licence. Modifications faites : sélection, regroupement de thèmes, corrections d'accents et mise en forme.
