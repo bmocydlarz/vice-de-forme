@@ -2,12 +2,12 @@
 
 Parie sur tes amis, construis ta tour. Jeu en ligne de 2 à 8 joueurs, chacun sur son téléphone, avec un code de salle.
 
-Tout tient dans `index.html` : pas de serveur, pas de compte, pas d'installation.
+Le jeu tient dans `index.html`, les questions dans `questions.js` : pas de serveur, pas de compte, pas d'installation.
 
 ## Mise en ligne sur GitHub Pages
 
 1. Crée un dépôt **public**, par exemple `vice-de-forme`.
-2. **Add file > Upload files** : envoie `index.html` et `README.md`, puis **Commit changes**.
+2. **Add file > Upload files** : envoie `index.html`, `questions.js` et `README.md`, puis **Commit changes**.
 3. **Settings > Pages** : source **Deploy from a branch**, branche **main**, dossier **/ (root)**, puis **Save**.
 4. Après une ou deux minutes, le jeu est sur `https://TON-PSEUDO.github.io/vice-de-forme/`.
 
@@ -24,7 +24,7 @@ Tout tient dans `index.html` : pas de serveur, pas de compte, pas d'installation
 Dans `index.html` :
 
 - `RÉGLAGES` : argent, multiplicateurs, prix des étages, difficulté de la grue, temps par étape.
-- `const Q` : questions, par thème puis par niveau. La bonne réponse est toujours la première.
+- `const Q` : nos questions maison, par thème puis par niveau. La bonne réponse est toujours la première.
 - `const PERSO` : cartes Perso, avec deux choix.
 
 ## Comment ça marche
@@ -34,3 +34,9 @@ Même réseau que « Ça part en sauce » : deux relais MQTT publics et gratuits
 Pour ton propre relais, ajoute `?relais=wss://ton-serveur/mqtt` à l'adresse.
 
 La ville 3D utilise three.js (licence MIT), chargé depuis cdnjs.
+
+## Questions
+
+`questions.js` contient une sélection de plus de 4 800 questions tirées d'[OpenQuizzDB](https://www.openquizzdb.org), de Philippe Bresoux et d'autres rédacteurs (Catherine De Smeytere, Alexandre Verfaillie, Damien Moreau, Edouard Swit, Nicolas Humbert, Gérard Le Bras, Geremia Fortunato, Corentin Declercq), via la [copie GitHub de Zeuh](https://github.com/Zeuh/OpenQuizzDB).
+
+Ce fichier est sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : garde cette mention, et partage tes versions modifiées du fichier sous la même licence. Modifications faites : sélection, regroupement de thèmes, corrections d'accents et mise en forme.
