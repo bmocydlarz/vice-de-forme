@@ -84,7 +84,7 @@ const CFG = {
   gain: [100, 200, 300],              // facile, moyen, dur
   xTrouve: [1.5, 2, 3],               // mise multipliée si on parie « bonne réponse »
   xPlante: [3, 2, 1.5],               // mise multipliée si on parie « se plante »
-  xPerso: 2, gainPerso: 100, partPerso: .25,
+  xPerso: 2, partPerso: .25,         // carte Perso : seuls les parieurs gagnent ou perdent
   prix: n => 100 + 50 * n,            // prix de l'étage n + 1
   remise: .5, maxAchats: 2, vent: 150,
   pile: .12, rate: .75, limite: 1, glisse: .12, balancier: 3.2, // grue et équilibre
@@ -258,15 +258,14 @@ const H = {
   versParis() { this.phase('paris'); if (!this.parieurs().length) this.finParis(); },
   finParis() { S.perso !== null ? this.resout() : this.phase('question'); },
   resout(rep) {
-    const me = this.actif(), per = S.perso !== null, ok = per ? S.choix : rep === 1, l = []; let gain = 0, rates = 0;
+    const me = this.actif(), per = S.perso !== null, ok = per ? S.choix : rep === 1, l = []; let gain = 0;
     for (const p of S.pl) {
       if (p.id === S.cur) continue; const b = S.paris[p.id];
       if (!b || !b.m) { l.push({ id: p.id, d: 0 }); continue; }
       const win = b.c === ok, x = per ? CFG.xPerso : (ok ? CFG.xTrouve : CFG.xPlante)[S.niv], d = win ? Math.round(b.m * (x - 1)) : -b.m;
-      if (!win) rates++; p.cash += d; l.push({ id: p.id, d, c: b.c, m: b.m });
+      p.cash += d; l.push({ id: p.id, d, c: b.c, m: b.m });
     }
-    if (per) gain = rates * CFG.gainPerso;
-    else { const g = CFG.gain[S.niv]; gain = ok ? g * (S.risk ? 2 : 1) : S.risk ? -Math.min(g, me.cash) : 0; if (S.risk) me.dbl = false; }
+    if (!per) { const g = CFG.gain[S.niv]; gain = ok ? g * (S.risk ? 2 : 1) : S.risk ? -Math.min(g, me.cash) : 0; if (S.risk) me.dbl = false; }
     me.cash += gain; S.out = { ok, gain, l, rep }; this.phase('res');
   },
   lache(o) {
@@ -499,7 +498,7 @@ const ECRAN = {
   res(c, mien, m, e) {
     const o = V.out, per = V.perso !== null, p = per ? PERSO[V.perso] : null, q = per ? null : Q[V.theme][V.niv][V.q];
     return `<p>${esc(c.n)}${per ? ' a choisi' : ''}</p><h2>${per ? p[o.ok ? 1 : 2] : o.ok ? 'Bonne réponse !' : o.rep ? 'Mauvaise réponse' : 'Temps écoulé'}</h2>${per ? '' : `<p>${q[0]} <strong>${q[1]}</strong></p>`}
-    <div><div class="line"><span>${esc(c.n)}</span>${signe(o.gain)}</div>${o.l.map(r => `<div class="line"><span>${esc(J(r.id).n)}${r.m ? ` : ${eur(r.m)} sur « ${per ? p[r.c ? 1 : 2] : CAMP[r.c ? 0 : 1]} »` : " n'a pas misé"}</span>${signe(r.d)}</div>`).join('')}</div>${mien ? btn('Au chantier', 'chantier', 'go', e) : emos()}`;
+    <div>${per ? '' : `<div class="line"><span>${esc(c.n)}</span>${signe(o.gain)}</div>`}${o.l.map(r => `<div class="line"><span>${esc(J(r.id).n)}${r.m ? ` : ${eur(r.m)} sur « ${per ? p[r.c ? 1 : 2] : CAMP[r.c ? 0 : 1]} »` : " n'a pas misé"}</span>${signe(r.d)}</div>`).join('')}</div>${mien ? btn('Au chantier', 'chantier', 'go', e) : emos()}`;
   },
   build(c, mien, m, e) {
     const msg = V.msg ? `<p class="msg">${esc(V.msg)}</p>` : '';
@@ -524,7 +523,7 @@ const REGLES = `<h2>Comment on joue</h2><ol>
 <li><strong>Les paris.</strong> Les autres misent en secret. Gagné, la mise est multipliée. Perdu, elle est perdue en entier.</li>
 <li><strong>Le chantier.</strong> Achète jusqu'à 2 étages par tour, de plus en plus chers, et lâche-les au bon moment.</li>
 <li><strong>L'équilibre.</strong> Chaque décalage fait pencher la tour. Trop penchée, elle perd 2 étages. Vise l'autre côté pour la redresser.</li></ol>
-<p>Carte Perso : tu réponds en secret, les autres misent sur ton choix (×2). Tu gagnes 100 € par joueur qui se trompe.</p><p>Chaque joueur touche 50 € au début de son tour. Tout l'argent est fictif.</p>`;
+<p>Carte Perso : tu réponds en secret, les autres misent sur ton choix (×2). Toi, tu ne gagnes rien.</p><p>Chaque joueur touche 50 € au début de son tour. Tout l'argent est fictif.</p>`;
 function menu(maj) {
   ui.menu = 1;
   $('#dlg').innerHTML = `${V ? `<h2>Salle ${V.code}</h2><div class="salle">${V.pl.map(p => `<div class="pl"><i style="background:${COL[p.c]}"></i><span>${esc(p.n)}</span>${estHote && p.id !== V.moi ? btn('Sortir', 'vire', '', false, p.id) : ''}</div>`).join('')}</div>${btn('Inviter mes amis', 'partage')}` : ''}${REGLES}
