@@ -26,7 +26,13 @@ Le jeu tient dans `index.html`, les questions dans `questions.js` : pas de serve
 
 L'hôte choisit dans la salle, avant de lancer.
 
+## Les villes
+
+Le pays vient du fuseau horaire du téléphone, sans demander la localisation. La tour de chaque joueur prend le style de son pays, et le quartier autour suit le pays du téléphone qui regarde. On peut choisir un autre style à l'accueil. Le pays choisi ou détecté est envoyé aux autres joueurs de la salle.
+
 ## Modifier le jeu
+
+- `const PAYS`, `const FUSEAUX` et `const DECO` : pays, fuseaux horaires et styles d'architecture.
 
 Dans `index.html` :
 
